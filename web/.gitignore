@@ -1,0 +1,8 @@
+node_modules
+.nuxt
+.output
+.data
+.env
+
+# The root .gitignore ignores everything named "app", which is Nuxt's source folder
+!/app/

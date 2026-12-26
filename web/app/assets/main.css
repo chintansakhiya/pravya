@@ -1,0 +1,189 @@
+/* A workshop wage register: cloth-red spine, white sheets, ink-blue writing. Turmeric always means "still to be paid" and leaf always "paid". */
+:root {
+  --cloth: #96182d;
+  --cloth-deep: #760f21;
+  --desk: #e9efee;
+  --sheet: #fff;
+  --rule: #cbd8d7;
+  --rule-soft: #e3ebea;
+  --ink: #14262f;
+  --ink-soft: #4d626b;
+  --blue: #1c4b8f;
+  --blue-deep: #143a70;
+  --turmeric: #f2b52c;
+  --turmeric-pale: #fdf0cc;
+  --leaf: #2b7a57;
+  --leaf-pale: #dcefe5;
+  --bad: #b3261e;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--desk); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--desk);
+  font: 400 1.0625rem/1.45 'Anek Latin Variable', 'Noto Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.1; font-weight: 650; font-stretch: 112%; }
+h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 620; font-stretch: 106%; }
+a { color: var(--blue); }
+
+:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+
+/* Page */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.page-head p { color: var(--ink-soft); margin-top: .3rem; max-width: 62ch; }
+.section { margin-top: 2.5rem; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  margin-bottom: .75rem;
+}
+.soft { color: var(--ink-soft); }
+.empty { background: var(--sheet); border: 1px solid var(--rule); padding: 2rem 1.25rem; }
+.empty p { max-width: 55ch; color: var(--ink-soft); }
+.empty .btn { margin-top: 1rem; }
+.problem {
+  background: #fbe9e7;
+  color: #7c1a14;
+  border-left: 4px solid var(--bad);
+  padding: .65rem .85rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .4rem 1.1rem;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  background: var(--sheet);
+  color: var(--blue);
+  font: inherit;
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:hover { background: #eaf0f8; }
+.btn.main { background: var(--blue); color: #fff; }
+.btn.main:hover { background: var(--blue-deep); }
+.btn.danger { border-color: var(--bad); color: var(--bad); }
+.btn.danger:hover { background: #fbe9e7; }
+.btn.small { min-height: 2.25rem; padding: .15rem .75rem; font-size: 1rem; }
+.btn:disabled { opacity: .55; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Register tables */
+.sheet { background: var(--sheet); border: 1px solid var(--rule); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  padding: .6rem .9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: middle;
+}
+.table thead th {
+  font-weight: 520;
+  font-stretch: 88%;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.table tbody tr:last-child td, .table tbody tr:last-child th { border-bottom: 0; }
+.table tbody th { font-weight: 580; }
+.table .num { text-align: right; white-space: nowrap; }
+.table .strong { font-weight: 640; }
+.table tfoot td, .table tfoot th {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  font-weight: 640;
+}
+.table .sub { display: block; color: var(--ink-soft); font-weight: 400; font-size: .97rem; }
+.table .actions { justify-content: flex-end; flex-wrap: nowrap; }
+
+.tag { display: inline-block; padding: .05rem .55rem; border-radius: 3px; white-space: nowrap; }
+.tag.due { background: var(--turmeric-pale); color: #5c4100; }
+.tag.paid { background: var(--leaf-pale); color: #17523a; }
+.tag.open { background: var(--rule-soft); color: var(--ink-soft); }
+
+/* Forms */
+.form { display: grid; gap: 1.1rem; }
+.field { display: grid; gap: .3rem; min-width: 0; }
+.field > span, .field > label, .choice legend { font-weight: 540; }
+.field small, .choice small { color: var(--ink-soft); font-size: .97rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+input:not([type=radio], [type=file]), select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 1px solid #8ea3a8;
+  border-radius: 5px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+input[type=file] { font: inherit; max-width: 100%; }
+.money { position: relative; }
+.money::before { content: '₹'; position: absolute; left: .75rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); }
+.money input { padding-left: 1.8rem !important; }
+
+.choice { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choice legend { padding: 0; margin-bottom: .3rem; }
+.choice > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #8ea3a8; border-radius: 5px; overflow: hidden; }
+.choice label { position: relative; cursor: pointer; }
+.choice label + label { border-left: 1px solid #8ea3a8; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice label span { display: grid; place-items: center; min-height: 2.7rem; padding: .2rem .4rem; text-align: center; line-height: 1.15; }
+.choice input:checked + span { background: var(--blue); color: #fff; font-weight: 560; }
+.choice input:focus-visible + span { outline: 3px solid var(--turmeric); outline-offset: -3px; }
+.choice input:disabled + span { color: #92a2a6; background: var(--rule-soft); }
+
+.sum { border-top: 2px solid var(--ink); padding-top: .75rem; display: grid; gap: .3rem; margin: 0; }
+.sum div { display: flex; justify-content: space-between; gap: 1rem; }
+.sum dd { margin: 0; text-align: right; }
+.sum .total { font-size: 1.45rem; font-weight: 660; }
+
+/* On a phone each table row becomes a small block with its own labels */
+@media screen and (max-width: 760px) {
+  h1 { font-size: 1.7rem; }
+  .table.stack thead { display: none; }
+  .table.stack, .table.stack tbody, .table.stack tfoot, .table.stack tr { display: block; }
+  .table.stack tr { padding: .8rem 1rem; border-bottom: 1px solid var(--rule); }
+  .table.stack tbody tr:last-child { border-bottom: 0; }
+  .table.stack tfoot tr { border-top: 2px solid var(--ink); }
+  .table.stack th, .table.stack td { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; border: 0; text-align: right; white-space: normal; }
+  .table.stack th { display: block; text-align: left; font-size: 1.15rem; }
+  .table.stack td[data-label]::before { content: attr(data-label); color: var(--ink-soft); font-weight: 400; text-align: left; }
+  .table.stack td:empty { display: none; }
+  .table.stack td.row-actions { margin-top: .5rem; justify-content: flex-start; }
+  .table.stack .sub { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+}
